@@ -35,7 +35,7 @@
 - LINE・メールでの受付案内
 
 ## 4. 設備・機材（/facility）★
-- 背面LEDパネル：［サイズ・入力端子］
+- 背面LEDパネル：176インチ（高さ2m×幅4m）／1540×740px／スイッチャー RGB Link（持ち込みPC接続可）／VJソフト Resolume Arena
 - 音響：［卓・スピーカー］
 - 照明：［灯体リスト］
 - キャパ：［スタンディング人数］
@@ -54,8 +54,9 @@
 ## 7. お問い合わせ（/contact）★
 - メール：motion2452@gmail.com
 - 電話：03-3209-1278
-- LINE公式アカウント
+- LINE公式アカウント：https://lin.ee/O9by33c
 - X：@motion2452
+- Instagram：@motion_shinjuku
 - ［フォーム］
 
 ## 8. よくある質問（/faq）★［任意］
