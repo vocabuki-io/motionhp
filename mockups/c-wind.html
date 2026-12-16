@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新宿Motion HPモック C 風と筆</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Zen+Kaku+Gothic+New:wght@300;500&amp;family=Zen+Old+Mincho:wght@500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#f2f0ea}a:hover{color:#bdbab2}
+.lat{font-family:Marcellus,serif;letter-spacing:.3em}
+.h2{margin:0;font-family:'Zen Old Mincho',serif;font-weight:700;font-size:36px;letter-spacing:.24em}
+.navl{text-decoration:none;font-size:14px;letter-spacing:.2em}
+</style>
+</head>
+<body>
+<div style="position:relative;min-height:100vh;background:#0b0b0b;color:#f2f0ea;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:300;overflow:hidden">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="22"/></filter>
+    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0.95 0 0 0 0 0.94 0 0 0 0 0.92 0 0 0 0.9 0"/></filter>
+  </svg>
+  <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+
+  <header style="position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;padding:32px 56px">
+    <a href="#top" style="text-decoration:none;display:flex;align-items:baseline;gap:14px"><span style="font-family:'Zen Old Mincho',serif;font-size:15px;letter-spacing:.4em">新宿</span><span class="lat" style="font-size:24px">MOTION</span></a>
+    <nav style="display:flex;flex-wrap:wrap;gap:28px">
+      <a class="navl" href="#cal">空き日</a><a class="navl" href="#price">料金</a><a class="navl" href="#gear">設備</a><a class="navl" href="#event">イベント</a><a class="navl" href="#access">アクセス</a>
+      <a class="navl" href="#contact" style="border-bottom:1px solid #f2f0ea;padding-bottom:4px">予約・相談</a>
+    </nav>
+  </header>
+
+  <section id="top" style="position:relative;padding:60px 0 120px">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.22" aria-hidden="true" fill="none" stroke="#f2f0ea" stroke-width="1.2">
+      <path d="M-20 120 C 240 60, 420 200, 700 130 S 1100 40, 1240 110"/><path d="M-20 150 C 260 90, 440 230, 720 160 S 1100 80, 1240 140"/><path d="M-20 420 C 200 360, 520 470, 820 400 S 1120 340, 1240 380"/><path d="M-20 450 C 220 400, 540 500, 840 430 S 1120 380, 1240 410"/>
+    </svg>
+    <div style="position:relative;max-width:1200px;margin:0 auto;padding:0 40px">
+      <div style="position:relative">
+        <svg viewBox="0 0 1200 260" preserveAspectRatio="none" style="display:block;width:100%;height:240px" aria-hidden="true" fill="none" stroke="#f2f0ea" stroke-linecap="round" filter="url(#rough)">
+          <path d="M70 140 C 320 70, 640 200, 1130 110" stroke-width="128"/>
+          <path d="M90 60 C 360 20, 700 120, 1100 40" stroke-width="6" stroke-dasharray="260 30 90 20 400 40" opacity=".75"/>
+          <path d="M120 222 C 420 190, 760 250, 1150 190" stroke-width="5" stroke-dasharray="180 40 320 30" opacity=".6"/>
+        </svg>
+        <h1 class="lat" style="position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#0b0b0b;font-weight:400;font-size:clamp(48px,10vw,140px);letter-spacing:.18em">MOTION</h1>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:56px">
+        <p style="margin:0;font-family:'Zen Old Mincho',serif;font-size:clamp(22px,5.4vw,30px);line-height:1.9;letter-spacing:.2em">歌舞伎町に、<br>風が抜けるホール。</p>
+        <div style="max-width:400px">
+          <p style="margin:0;font-size:16px;line-height:2.1;letter-spacing:.1em;color:#d9d6ce">歌舞伎町タワー横・西武新宿駅より徒歩1分。<br>背面LEDパネルを備えたライブハウス。</p>
+          <a href="#cal" style="display:inline-block;margin-top:24px;text-decoration:none;background:#f2f0ea;color:#0b0b0b;padding:16px 32px;font-weight:500;letter-spacing:.2em;border-radius:999px">空き日をみる</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cal" style="position:relative;max-width:1040px;margin:0 auto;padding:40px 40px 100px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+      <div><p class="lat" style="margin:0 0 14px;font-size:13px;color:#bdbab2">AVAILABILITY</p><h2 class="h2">空き日</h2>
+        <svg viewBox="0 0 240 24" style="display:block;width:180px;height:20px;margin-top:8px" aria-hidden="true" filter="url(#rough)"><path d="M6 14 C 70 4, 150 22, 234 10" stroke="#f2f0ea" stroke-width="9" stroke-linecap="round" fill="none"/></svg></div>
+      <p class="lat" style="margin:0;font-size:40px;letter-spacing:.12em">2027 · 01</p>
+    </div>
+    <div style="margin-top:36px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:10px">
+      <div style="padding:10px 0;text-align:center;font-size:13px;letter-spacing:.2em;color:#bdbab2">日</div>
+      <div style="padding:10px 0;text-align:center;font-size:13px;letter-spacing:.2em;color:#bdbab2">月</div>
+      <div style="padding:10px 0;text-align:center;font-size:13px;letter-spacing:.2em;color:#bdbab2">火</div>
+      <div style="padding:10px 0;text-align:center;font-size:13px;letter-spacing:.2em;color:#bdbab2">水</div>
+      <div style="padding:10px 0;text-align:center;font-size:13px;letter-spacing:.2em;color:#bdbab2">木</div>
+      <div style="padding:10px 0;text-align:center;font-size:13px;letter-spacing:.2em;color:#bdbab2">金</div>
+      <div style="padding:10px 0;text-align:center;font-size:13px;letter-spacing:.2em;color:#bdbab2">土</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">1</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">2</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">3</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">4</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">5</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">6</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">7</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">8</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">9</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">10</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">11</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">12</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">13</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">14</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">15</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">16</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">17</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">18</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">19</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">20</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">21</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">22</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">23</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">24</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">25</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">26</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">27</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">28</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">29</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">30</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid #f2f0ea33;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px">31</div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+      <div style="width:100%;max-width:64px;aspect-ratio:1 / 1;box-sizing:border-box;display:flex;align-items:center;justify-content:center;border:1px solid transparent;border-radius:50%;margin:0 auto;font-family:Marcellus,serif;font-size:20px"></div>
+    </div>
+    <p style="margin:24px 0 0;font-size:14px;color:#bdbab2;letter-spacing:.08em">○ 空き　△ 要相談　● 埋まり　／　[空き状況の反映方法]　14時より前はお問い合わせください</p>
+  </section>
+
+  <section id="price" style="position:relative;max-width:1040px;margin:0 auto;padding:40px 40px 110px">
+    <p class="lat" style="margin:0 0 14px;font-size:13px;color:#bdbab2">PRICE</p><h2 class="h2">料金</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:56px;margin-top:48px">
+      <div>
+        <p style="margin:0;font-family:'Zen Old Mincho',serif;font-size:22px;letter-spacing:.2em">平日 <span style="font-size:15px;color:#bdbab2">14:00 — 23:00</span></p>
+        <p class="lat" style="margin:28px 0 0;font-size:56px;letter-spacing:.06em">¥88,000</p>
+        <svg viewBox="0 0 300 20" style="display:block;width:260px;height:16px" aria-hidden="true" filter="url(#rough)"><path d="M4 10 C 90 2, 200 18, 296 8" stroke="#f2f0ea" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+        <p style="margin:12px 0 0;color:#d9d6ce">9時間パック</p>
+        <p style="margin:24px 0 0;letter-spacing:.1em">時間追加　<span class="lat" style="letter-spacing:.06em">¥8,000 / h</span></p>
+        <p style="margin:8px 0 0;font-size:14px;color:#bdbab2">14時より前の枠はお問い合わせください。</p>
+      </div>
+      <div>
+        <p style="margin:0;font-family:'Zen Old Mincho',serif;font-size:22px;letter-spacing:.2em">休日 <span style="font-size:15px;color:#bdbab2">昼帯〜16:00／夜帯16:00〜</span></p>
+        <div style="display:flex;flex-wrap:wrap;gap:36px;margin-top:28px">
+          <div><p class="lat" style="margin:0;font-size:44px;letter-spacing:.06em">¥108,000</p><p style="margin:10px 0 0;color:#d9d6ce">6時間パック</p></div>
+          <div><p class="lat" style="margin:0;font-size:44px;letter-spacing:.06em">¥198,000</p><p style="margin:10px 0 0;color:#d9d6ce">12時間パック</p></div>
+        </div>
+        <p style="margin:24px 0 0;letter-spacing:.1em">時間追加　<span class="lat" style="letter-spacing:.06em">¥16,000 / h</span></p>
+        <p style="margin:8px 0 0;font-size:14px;color:#bdbab2">昼夜をまたぐご利用は12時間パックとなります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="gear" style="position:relative;padding:40px 40px 110px">
+    <div style="max-width:1120px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px;align-items:center">
+      <div data-picture-slot style="flex:1 1 460px;min-width:0;aspect-ratio:3 / 2;background:#1d1d1c;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#8f8c85;letter-spacing:.2em;font-size:14px">LEDパネル写真</div>
+      <div style="flex:1 1 360px;min-width:0">
+        <p class="lat" style="margin:0 0 14px;font-size:13px;color:#bdbab2">FACILITY</p><h2 class="h2">背面LEDパネル</h2>
+        <p style="margin:24px 0 0;line-height:2.1;color:#d9d6ce;letter-spacing:.06em">映像・VJ・ロゴ投影。ステージの背に、光の余白を。</p>
+        <div style="margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px">
+          <p style="margin:0;border-left:1px solid #f2f0ea55;padding-left:14px">音響<br><span style="font-size:14px;color:#bdbab2">[卓・スピーカー]</span></p>
+          <p style="margin:0;border-left:1px solid #f2f0ea55;padding-left:14px">照明<br><span style="font-size:14px;color:#bdbab2">[灯体リスト]</span></p>
+          <p style="margin:0;border-left:1px solid #f2f0ea55;padding-left:14px">LEDパネル<br><span style="font-size:14px;color:#bdbab2">[サイズ・入力]</span></p>
+          <p style="margin:0;border-left:1px solid #f2f0ea55;padding-left:14px">収容人数<br><span style="font-size:14px;color:#bdbab2">[キャパ]</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="event" style="position:relative;max-width:1120px;margin:0 auto;padding:40px 40px 110px">
+    <p class="lat" style="margin:0 0 14px;font-size:13px;color:#bdbab2">EVENT</p><h2 class="h2">イベント</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:36px;margin-top:44px">
+      <a href="#event" style="text-decoration:none"><div data-picture-slot style="width:100%;aspect-ratio:1 / 1;background:#1d1d1c;display:flex;align-items:center;justify-content:center;color:#8f8c85;font-size:13px;letter-spacing:.2em">フライヤー</div><p class="lat" style="margin:16px 0 0;font-size:20px;letter-spacing:.14em">[MM.DD]</p><p style="margin:6px 0 0;letter-spacing:.1em">[イベント名]</p></a>
+      <a href="#event" style="text-decoration:none"><div data-picture-slot style="width:100%;aspect-ratio:1 / 1;background:#1d1d1c;display:flex;align-items:center;justify-content:center;color:#8f8c85;font-size:13px;letter-spacing:.2em">フライヤー</div><p class="lat" style="margin:16px 0 0;font-size:20px;letter-spacing:.14em">[MM.DD]</p><p style="margin:6px 0 0;letter-spacing:.1em">[イベント名]</p></a>
+      <a href="#event" style="text-decoration:none"><div data-picture-slot style="width:100%;aspect-ratio:1 / 1;background:#1d1d1c;display:flex;align-items:center;justify-content:center;color:#8f8c85;font-size:13px;letter-spacing:.2em">フライヤー</div><p class="lat" style="margin:16px 0 0;font-size:20px;letter-spacing:.14em">[MM.DD]</p><p style="margin:6px 0 0;letter-spacing:.1em">[イベント名]</p></a>
+    </div>
+  </section>
+
+  <section id="access" style="position:relative;max-width:1120px;margin:0 auto;padding:40px 40px 110px;display:flex;flex-wrap:wrap;gap:56px">
+    <div style="flex:1 1 320px;min-width:0">
+      <p class="lat" style="margin:0 0 14px;font-size:13px;color:#bdbab2">ACCESS</p><h2 class="h2">アクセス</h2>
+      <p style="margin:32px 0 0;line-height:2.2;letter-spacing:.1em">〒160-0021<br>東京都新宿区歌舞伎町2-45-2<br>歌舞伎町タワー横<br>西武新宿駅より徒歩1分</p>
+    </div>
+    <div data-picture-slot style="flex:1 1 460px;min-width:0;aspect-ratio:16 / 10;background:#1d1d1c;display:flex;align-items:center;justify-content:center;color:#8f8c85;font-size:13px;letter-spacing:.2em">地図（Googleマップ・ダーク）</div>
+  </section>
+
+  <section id="contact" style="position:relative;padding:100px 40px 120px;text-align:center">
+    <svg viewBox="0 0 1200 160" preserveAspectRatio="none" style="position:absolute;left:0;right:0;top:40px;width:100%;height:160px;opacity:.16" aria-hidden="true" filter="url(#rough)"><path d="M-40 90 C 300 20, 800 150, 1240 60" stroke="#f2f0ea" stroke-width="90" stroke-linecap="round" fill="none"/></svg>
+    <p class="lat" style="position:relative;margin:0 0 14px;font-size:13px;color:#bdbab2">CONTACT</p>
+    <h2 class="h2" style="position:relative">ご予約・ご相談</h2>
+    <div style="position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:44px">
+      <a href="mailto:motion2452@gmail.com" style="text-decoration:none;border:1px solid #f2f0ea;border-radius:999px;padding:16px 28px;letter-spacing:.1em">メール</a>
+      <a href="#contact" style="text-decoration:none;border:1px solid #f2f0ea;border-radius:999px;padding:16px 28px;letter-spacing:.1em">LINE公式</a>
+      <a href="https://x.com/motion2452" style="text-decoration:none;border:1px solid #f2f0ea;border-radius:999px;padding:16px 28px;letter-spacing:.1em">X @motion2452</a>
+      <a href="tel:0332091278" style="text-decoration:none;background:#f2f0ea;color:#0b0b0b;border-radius:999px;padding:16px 28px;letter-spacing:.1em;font-weight:500">TEL 03-3209-1278</a>
+    </div>
+  </section>
+  <footer style="position:relative;padding:28px 56px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid #f2f0ea33;font-size:13px;color:#bdbab2">
+    <span class="lat">MOTION SHINJUKU</span><span>© 新宿motion</span>
+  </footer>
+</div>
+</body>
+</html>
