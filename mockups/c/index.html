@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="../assets/mock.js" data-back="../index.html"></script>
 <title>新宿Motion HPモック C 風と筆｜ホーム</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&amp;family=Zen+Kaku+Gothic+New:wght@300;500&amp;family=Zen+Old+Mincho:wght@500;700&amp;display=swap">
 <style>
@@ -153,6 +154,6 @@ a{color:#efece4}a:hover{color:#a9a59b}
     <span>©2023 新宿motion</span>
   </footer>
 </div>
-<script>{const go=()=>{const i=new Image();i.onload=i.onerror=()=>setTimeout(()=>document.documentElement.classList.add("ink-go"),300);i.src="../assets/logo-white.webp"};document.readyState==="complete"?go():addEventListener("load",go,{once:true})}</script>
+<script>{const go=()=>{const i=new Image();i.onload=i.onerror=()=>setTimeout(()=>document.documentElement.classList.add("ink-go"),300);i.src="../assets/logo-white.webp"};const st=()=>(window.mhUnlocked&&!mhUnlocked())?document.addEventListener("mh-unlock",go,{once:true}):go();document.readyState==="complete"?st():addEventListener("load",st,{once:true})}</script>
 </body>
 </html>
