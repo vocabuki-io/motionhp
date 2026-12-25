@@ -1,2 +1,4 @@
+/d/staff*
+  X-Robots-Tag: noindex, nofollow, noimageindex
 /assets/staff/*
   X-Robots-Tag: noindex, noimageindex, nosnippet
