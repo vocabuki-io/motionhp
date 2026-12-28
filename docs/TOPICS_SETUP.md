@@ -44,17 +44,20 @@
 
 ### 2. Cloudflare Access でログイン画面を付ける
 
-1. Cloudflare ダッシュボード → **Zero Trust**（初回はチーム名を決める。無料プランでOK）
-2. Settings → Authentication → Login methods
-   - かんたん：**One-time PIN**（入力したメールに6桁のコードが届く）
-   - Googleでログインしたい場合：**Google** を追加（Google Cloud で OAuth クライアントを作る必要あり）
-3. Access → Applications → **Add an application → Self-hosted**
-   - Application domain：本番のドメイン（例 `motionhp.pages.dev`）で、パスを2つ登録
-     - `admin`（※ `/admin/*` も含める）
-     - `api/admin`（※ `/api/admin/*` も含める）
-   - Policy：Action **Allow**、Include → **Emails** → `motion2452@gmail.com`（書く人を増やすときはここに追加）
-4. 作ったアプリの **Application Audience (AUD) Tag** を控える
-5. チームのドメイン（`https://<チーム名>.cloudflareaccess.com`）を控える
+`pages.dev` のドメインは Zero Trust から直接は追加できないので、Pages 側から作ります（2026-12 時点の画面）。
+
+1. Zero Trust → Integrations → Identity providers → Add new identity provider → **One-time PIN**
+2. Workers & Pages → `motionhp` → Settings → General の **Preview access** → **Restrict previews**
+3. Zero Trust → Access controls → Applications → `motionhp - Cloudflare Pages` を編集
+   - Public hostnames を2つにする（**Path を空のまま保存しない**。サイト全体にログインがかかる）
+     - Subdomain 空（`*` を消す）／Domain `motionhp.pages.dev`／Path `admin`
+     - Subdomain 空／Domain `motionhp.pages.dev`／Path `api/admin`
+   - Policies：Allow、Include → Emails → `motion2452@gmail.com` だけにする（書く人を増やすときは、ここと環境変数 `ADMIN_EMAILS` の両方に追加）
+   - Login methods：Accept all available identity providers をオン。**Authenticate with Cloudflare One Client はオフ**（オンだと保存エラーになる）
+4. 同じアプリの Additional settings にある **Application Audience (AUD) Tag** を控える
+5. チームのドメイン（`https://<チーム名>.cloudflareaccess.com`）を控える。ログイン画面のURLの先頭に出ている
+
+独自ドメインに切り替えるときは、そのドメインの `admin` と `api/admin` も Public hostnames に追加する。
 
 ### 3. Pages に環境変数を入れる
 
