@@ -32,6 +32,9 @@
   label.f{display:grid;gap:6px;font-size:13px;font-weight:700}
   label.f small{font-weight:400;color:var(--mute)}
   input[type=text],input[type=date],input[type=time],textarea{width:100%;min-height:44px;padding:9px 11px;background:var(--panel);border:1px solid var(--line2);border-radius:4px;font-size:16px}
+  label.f{grid-template-columns:minmax(0,1fr);min-width:0}
+  input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left}
+  input::-webkit-date-and-time-value{text-align:left}
   textarea{min-height:120px;resize:vertical;line-height:1.7}
   .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
   .chk{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700}
