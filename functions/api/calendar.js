@@ -2,6 +2,7 @@
 // 必要なバインディング：KV の CALENDAR（WixCalendar の DRAFTS と同じ名前空間）。読むだけで書き込まない
 // 塗っている途中の下書き（days）は出さず、最後に送信した内容（published.days）だけを出す
 import { json, nowJST } from '../_lib/common.js';
+import { SNAPSHOT } from '../_lib/calendar-snapshot.js';
 
 const MAX_MONTHS = 8;
 const STATUS = new Set(['none', 'available', 'inquiry', 'filled']);
@@ -19,15 +20,25 @@ export function toPublic(id, draft) {
   return { id, updateLabel: str(p.updateLabel), days, notes: { caution: str(draft.notes?.caution), footer: str(draft.notes?.footer) } };
 }
 
+function fromSnapshot(id) {
+  const days = SNAPSHOT.months[id];
+  return days ? { id, updateLabel: SNAPSHOT.updateLabel, days, notes: SNAPSHOT.notes, source: 'snapshot' } : null;
+}
+
 export async function onRequestGet({ env }) {
-  if (!env.CALENDAR) return json({ configured: false, months: [] });
-  try {
-    const [y, m] = nowJST().split('-').map(Number);
-    const ids = Array.from({ length: MAX_MONTHS }, (_, i) => new Date(Date.UTC(y, m - 1 + i, 1)).toISOString().slice(0, 7));
-    const drafts = await Promise.all(ids.map((id) => env.CALENDAR.get('draft:' + id, 'json').catch(() => null)));
-    const months = drafts.map((d, i) => toPublic(ids[i], d)).filter(Boolean);
-    return json({ configured: true, months }, 200, { 'cache-control': 'public, max-age=60' });
-  } catch {
-    return json({ error: '読み込めませんでした' }, 500);
-  }
+  const [y, m] = nowJST().split('-').map(Number);
+  const ids = Array.from({ length: MAX_MONTHS }, (_, i) => new Date(Date.UTC(y, m - 1 + i, 1)).toISOString().slice(0, 7));
+  const kv = env.CALENDAR;
+  let failed = false;
+  const drafts = await Promise.all(ids.map((id) => (kv ? kv.get('draft:' + id, 'json').catch(() => { failed = true; return null; }) : null)));
+  const months = ids.map((id, i) => {
+    const d = drafts[i];
+    const sent = toPublic(id, d);
+    // 控えより新しい送信があればそれを出す（控えが無い月は送信があれば出す）
+    if (sent && (!SNAPSHOT.months[id] || String(d.published.at) >= SNAPSHOT.at)) return { ...sent, source: 'wixcalendar' };
+    return fromSnapshot(id);
+  }).filter(Boolean);
+  // 状態確認用：下書きの有無と送信済みの有無だけ（中身は出さない）
+  const status = ids.map((id, i) => ({ id, saved: !!drafts[i], sent: !!drafts[i]?.published }));
+  return json({ configured: !!kv, failed, status, months }, 200, { 'cache-control': 'public, max-age=60' });
 }
