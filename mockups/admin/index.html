@@ -42,7 +42,9 @@
   .block img{display:block;max-width:100%;max-height:320px;border:1px solid var(--line)}
   .adds{display:flex;gap:8px;flex-wrap:wrap}
   .savebar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px clamp(14px,4vw,32px);background:#000e;border-top:1px solid var(--line)}
-  .savebar .msg{font-size:13px;color:var(--mute);flex:1;min-width:200px}
+  .savebar .msg{font-size:13px;color:var(--mute);flex:1 1 0;min-width:0}
+  a.btn{color:#fff;text-decoration:none}
+  .savebar{flex-wrap:nowrap!important}
   .msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
   .empty{color:var(--mute);padding:24px 0}
   .gate{max-width:520px;margin:80px auto;padding:0 20px;text-align:center;color:#ddd}
